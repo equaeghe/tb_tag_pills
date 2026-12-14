@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tag Pills",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Shows all Thunderbird tags as clickable pills below the message header. Click a pill to toggle that tag on the displayed message.",
   "browser_specific_settings": {
     "gecko": {
