@@ -87,7 +87,14 @@
     set("--ff", h?.tag?.fontFamily);
   }
 
+  // Rebuilding the buttons between a mousedown and mouseup drops the click
+  // (the pressed element is gone), so only re-render when something changed.
+  let lastSignature = null;
+
   function render(state) {
+    const signature = JSON.stringify(state);
+    if (signature === lastSignature) return;
+    lastSignature = signature;
     if (!state) {
       messageId = null;
       host.style.setProperty("display", "none", "important");
