@@ -1,0 +1,41 @@
+[
+  {
+    "namespace": "tagPillsStyle",
+    "functions": [
+      {
+        "name": "hide",
+        "type": "function",
+        "async": true,
+        "description": "Register a user stylesheet that hides the given CSS selectors inside about:message (Thunderbird's own header tag row).",
+        "parameters": [
+          {
+            "name": "selectors",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        ]
+      },
+      {
+        "name": "unhide",
+        "type": "function",
+        "async": true,
+        "description": "Remove the stylesheet registered by hide().",
+        "parameters": []
+      },
+      {
+        "name": "headerStyle",
+        "type": "function",
+        "async": true,
+        "description": "Returns the colors of Thunderbird's message header and, when available, the look of its native tag pills, so the pill row can match them.",
+        "parameters": []
+      },
+      {
+        "name": "dump",
+        "type": "function",
+        "async": true,
+        "description": "Debug helper: log tag-like elements of the header pane to the Error Console.",
+        "parameters": []
+      }
+    ]
+  }
+]

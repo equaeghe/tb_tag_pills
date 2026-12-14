@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Tag Pills",
+  "version": "0.4.1",
+  "description": "Shows all Thunderbird tags as clickable pills below the message header. Click a pill to toggle that tag on the displayed message.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tag-pills@equaeghe.invalid",
+      "strict_min_version": "151.0"
+    }
+  },
+  "permissions": [
+    "messagesRead",
+    "messagesModify",
+    "messagesUpdate",
+    "messagesTagsList"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "message_display_scripts": [
+    {
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "experiment_apis": {
+    "tagPillsStyle": {
+      "schema": "experiment/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["tagPillsStyle"]],
+        "script": "experiment/implementation.js"
+      }
+    }
+  }
+}
