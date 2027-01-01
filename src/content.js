@@ -53,6 +53,10 @@
 	bar.className = "bar";
 	root.append(style, bar);
 
+	// Makes room for the bar above the message. A screen-only stylesheet rather
+	// than inline styles, so that printouts get no blank space.
+	const pageStyle = document.createElement("style");
+
 	let messageId = null;
 
 	function luminance(hex) {
@@ -70,13 +74,9 @@
 			host.style.display === "none"
 				? 0
 				: Math.ceil(host.getBoundingClientRect().height);
-		const root_ = document.documentElement;
-		root_.style.setProperty("padding-top", h ? `${h}px` : "", "important");
-		root_.style.setProperty(
-			"scroll-padding-top",
-			h ? `${h}px` : "",
-			"important",
-		);
+		pageStyle.textContent = h
+			? `@media screen { :root { padding-top: ${h}px !important; scroll-padding-top: ${h}px !important; } }`
+			: "";
 	}
 
 	// Copy the colors of Thunderbird's real header and, when known, the shape and
@@ -170,6 +170,6 @@
 	});
 	window.addEventListener("focus", refresh);
 
-	document.documentElement.append(host);
+	document.documentElement.append(pageStyle, host);
 	refresh();
 })();
